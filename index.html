@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me? ❤️</title>
+    <style>
+        /* CSS Stylings */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* ပုံထဲက Background အရောင်အတိအကျကို တစ်ပြင်လုံး သတ်မှတ်ခြင်း */
+        body {
+            background-color: #FCFEFC; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* လေးထောင့် Card ကြီးကို ဖျောက်ပြီး စာနဲ့ပုံကို အလယ်မှာ စုပေးထားခြင်း */
+        .card {
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            background: transparent; /* Card ရဲ့ နောက်ခံကို ဖျောက်ထားသည် */
+            padding: 20px;
+        }
+
+        /* GIF ပုံအားလုံးရဲ့ ဘေးက လေးထောင့်ကွက်တွေကို ဖျောက်မည့် Magic CSS */
+        .gif-container img {
+            width: 220px;
+            height: auto;
+            margin-bottom: 20px;
+            mix-blend-mode: multiply; /* ပထမပုံရော ဒုတိယပုံပါ အကွက်ဖျောက်ပေးသည် */
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #333333;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        #yes-btn {
+            background-color: #ff477e;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        #no-btn {
+            background-color: #ff477e;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
+            position: absolute; 
+            left: 55%; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="gif-container">
+            <img id="status-gif" src="https://www.image2url.com/r2/default/gifs/1781338273891-435d0c59-841f-40e3-8cb6-505b6078573e.gif">
+        </div>
+        
+        <h2 id="question">Do you love me?</h2>
+
+        <div class="btn-group" id="btn-group-wrapper">
+            <button id="yes-btn">Yes</button>
+            <button id="no-btn">No</button>
+        </div>
+    </div>
+
+    <audio id="bg-music" src="music.mp3" loop></audio>
+
+    <script>
+        // JavaScript Logic 
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const gifImg = document.getElementById('status-gif');
+        const questionTxt = document.getElementById('question');
+        const btnGroup = document.getElementById('btn-group-wrapper');
+
+        // 'No' ခလုတ်ကို ဝေးရာသို့ ရွှေ့ပစ်မည့် Function
+        function moveNoButton() {
+            const maxWidth = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight - 20;
+
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+
+            noBtn.style.position = 'fixed'; 
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); 
+            moveNoButton();
+        });
+
+        // 'Yes' ခလုတ်ကို နှိပ်လိုက်သည့်အခါ လုပ်ဆောင်မည့်အချက်များ
+        yesBtn.addEventListener('click', () => {
+            // ၁။ စာသားကို ပုံထဲကအတိုင်း ပြောင်းလဲမည်
+            questionTxt.innerText = "Yeah😊 I Knew it! 😍";
+
+            // ၂။ အနမ်းပေးနေသည့် ဒုတိယမြောက် GIF သို့ ပြောင်းမည်
+            gifImg.src = "https://www.image2url.com/r2/default/gifs/1781337934815-508dc2fd-3fb8-4dde-aba9-2714bb893504.gif";
+
+            // ၃။ ခလုတ်များကို ဖျောက်လိုက်မည်
+            btnGroup.style.display = 'none';
+
+            // ၄။ နောက်ခံသီချင်းကို ဖွင့်မည်
+            const music = document.getElementById('bg-music');
+            music.play().catch(error => {
+                console.log("Audio play blocked by browser.");
+            });
+        });
+    </script>
+</body>
+</html>
